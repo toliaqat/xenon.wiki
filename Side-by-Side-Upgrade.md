@@ -230,6 +230,22 @@ Even if the "blue" cluster contains a lot of data, the migration is done while t
 
 ----
 
+# Migration and HostId
+
+Migration task retrieves each document from its owner node by comparing `documentOwnerId` and it's `hostId`.
+For example, there are two hosts, `host-1` and `host-2`, and two documents `doc-a` and `doc-b`.
+`host-1` is the owner of `doc-a` and `host-2` is the owner of `doc-b`.
+Each node locally stores both `doc-a` and `doc-b` since xenon synchronize documents.  
+When migration task starts, it will issue `LocalQueryTask` to retrieve documents on each node.
+For `host-1`, it will fetch `doc-a` and `doc-b` initially, then compare `documentOwnerId` and filter out `doc-b` because `doc-b` owner is `host-2`. This behavior is to migrate authoritative document(document on the owner node) to the new environment.
+
+If data is restored from some other host which has different hostId (e.g: `host-old`) and the document never has changed on the new node, the document still keeps old hostId as its document owner.
+For example, `doc-old` with owner `host-old` exists on `host-1` and `host-2` because data has restored from `host-old` before.  
+When migration happens, `doc-old` will be filtered out on both `host-1` and `host-2` due to document owner mismatch; Therefore, `doc-old` will NOT be migrated to the new environment.
+
+To prevent migration skips documents due to owner mismatch, we recommend using same hostId on new node when restoring data.
+
+
 # Migration Task options
 
 ## Old document versions

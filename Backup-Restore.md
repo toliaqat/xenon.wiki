@@ -1,8 +1,7 @@
-# Backup/Restore
 
 The [[HostManagementService]] provides an asynchronous API for backup/restore the document index, through internal document index service requests.
 
-## Backup
+# Backup
 
 Send a PATCH `BackupRequest` request to `/core/management`.
 
@@ -38,7 +37,7 @@ Sample:
 ' http://localhost:8000/core/management
 ```
 
-### Incremental Backup
+## Incremental Backup
 
 When `backupType=DIRECTORY` and local directory is specified in `destination`, it will perform incremental backup.  
 Incremental backup only copies new files and deletes unused index files in new snapshot to the destination directory.  
@@ -62,7 +61,7 @@ curl -X PATCH -H "Content-Type: application/json" -d '
 ```
 
 
-## Restore
+# Restore
 
 Send a PATCH `RestoreRequest` request to `/core/management`.  
 **NOTE:** you **MUST** restart the service host that processed the restore request.
@@ -87,12 +86,20 @@ Sample:
 ```
 
 
-### Time Snapshot Boundary
+## Time Snapshot Boundary
 
 When `timeSnapshotBoundaryMicros` parameter is specified in restore request, recovered data will not have documents updated after the specified time. This will make point in time recovery available from the backup.
 
+## Restore and HostID
 
-## In-memory document index
+When documents are restored on new node, they still keep old `hostId` as their `documentOwnerId`.
+This, in general, doesn't cause any issues, however, it will have a problem for migration.  
+Detail is documented [here](./Side-by-Side-Upgrade#migration-and-hostid).
+
+To prevent skipping documents due to owner mismatch at migration, we recommend setting same hostId on the new node.
+(e.g: `--id=<old node id>` for host startup argument)
+
+# In-memory document index
 
 `InMemoryLuceneDocumentIndexService` is an opt-in service to store document index in memory.  
 `LuceneDocumentIndexBackupService` works for both file-based and in-memory based document index services.
