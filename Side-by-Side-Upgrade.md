@@ -90,7 +90,7 @@ This walkthrough provides a hands-on example showcasing how Xenon supports a liv
 
 > This walkthrough focuses solely on the Xenon components of a live upgrade; it will not go into specifics relating to a load balancer or API gateway.
 
-### Configure Xenon Host to start TaskMigrationService
+### Configure Xenon Host to start MigrationTaskService
 The [MigrationTaskService](https://github.com/vmware/xenon/blob/master/xenon-common/src/main/java/com/vmware/xenon/services/common/MigrationTaskService.java) provides built-in support to migrate state from the "blue" node cluster to the new "green" node cluster.
 
 Assuming you've cloned the `xenon` repo locally, modify the [DecentralizedControlPlaneHost.java](https://github.com/vmware/xenon/blob/master/xenon-host/src/main/java/com/vmware/xenon/host/DecentralizedControlPlaneHost.java)'s `start()` to also start the `MigrationTaskService`. This is done by adding the following line after the `UiService` is started.
@@ -266,3 +266,32 @@ This is due to the DELETE change in xenon 1.3.7+ that DELETE now purges past
 histories.  
 In prior versions, POST with `PRAGMA_DIRECTIVE_FORCE_INDEX_UPDATE` after DELETE
 added new version on top of existing histories.
+
+
+# Migrating large dataset
+
+When migrating a large number of documents, following items may need to be considered in order to improve performance.
+
+## Increase timeout
+
+`documentExpirationTimeMicros` of migration request (`MigrationTaskService.State`) is used
+for the lifetime of migration task. When migrating large number of data, the timeout should
+be increased to avoid failing the task by timeout.  
+This value will also be used for the expiration of `QueryTask` that migration calls to retrieve documents.
+
+## Perform migration one at a time.
+
+Migration task generates a lot of POST requests to the destination system.
+To avoid overflowing the traffic, the number of concurrent migration task should be controlled.
+
+## Increase resultLimit size
+
+When fetching data from source hosts, increased number of `querySpec.resultLimit` 
+reduces number of pages that data fetch query need to go through.
+
+## Disable estimate count (default disabled)
+
+It is disabled by default and is controlled by `ESTIMATE_COUNT` migration request option.
+Since count query is expensive operation in xenon, it should be kept disabled when migrating
+a large dataset.
+
