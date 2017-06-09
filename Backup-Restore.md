@@ -61,6 +61,27 @@ curl -X PATCH -H "Content-Type: application/json" -d '
 ```
 
 
+### Example Scenario
+
+Here is an example scenario to perform incremental backup.
+
+- Once a day, take a full backup
+- Every X minutes/hour, take incremental backup
+- Store backup files in remote host _(e.g.: S3, different server, etc)_
+
+In my backup script:
+
+- Use `/backup` local directory as a workspace for backup
+- Clear `/backup` if it is a daily full backup
+- List existing files from last backup, and keep the list
+  - e.g: `ls /backup`
+- Perform incremental backup specifying `/backup` as destination
+  - When `/backup` is empty, incremental backup will essentially a full backup _(daily backup)_
+- Compare file names in `/backup` against the list from last backup
+  - Backup files are immutable, thus checking only file names is sufficient.
+- Take newly created files to your backup store location _(e.g.: upload to S3, etc)_
+
+
 # Restore
 
 Send a PATCH `RestoreRequest` request to `/core/management`.  
