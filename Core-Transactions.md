@@ -23,8 +23,8 @@ To create a new transaction:
 To associate an operation with a transaction:
 * Set the operation's transactionId property to the id of the created transaction: op.setTransactionId(txid);
 
-## Sending the operations to their target
-Send the operations as usual.
+## Sending the operations to their targets
+Send the operations to their targets as usual.
 
 ## Aborting a transaction
 If one or more of the operations that are part of the transaction have failed, you typically want to abort the transaction. To do that:
