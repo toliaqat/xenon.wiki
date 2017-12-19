@@ -40,3 +40,9 @@ If all operation that are part of the transaction have succeeded, you typically 
 Queries currently do not provide first-class support for transaction awareness. You can use the built-in documentTransactionId field to take transactions into account, for example:
 * To query for documents that participate in a given transaction, include documentTransactionId = tdix in your query
 * To query for documents that does not participate in any transaction, including documentTransactionId == null in your query
+
+# Implementation notes
+Transactions are implemented by TransactionService, which acts as  coordinator for transactions. At a high-level:
+* When a client creates a new transaction, a new stateful TransactionService instance is created
+* A stateful service participating in a transaction maintains a transactional ops log for all transactional operations it receives. It sends those transactional operations to the coordinator.
+* At commit time, the coordinator identifies potential conflicts and runs a resolution protocol with peer transactions to deterministically decide which transaction should proceed to a COMMITTED state
