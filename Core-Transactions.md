@@ -11,7 +11,8 @@ Typical usage flow of transactions:
 * A Client creates a new transaction, by sending a POST to the transaction service
 * The client associates one or more operations with the transaction, by setting the transactionId property on the operation
 * The client sends the operations to their targets
-* If one of the operation fails, the client aborts the transaction by constructing and sending an ABORT request to the transaction service. If all the operations succeed a client attempts to commit the transaction by constructing and sending a COMMIT request to the transaction service. The client checks whether commit request has succeeded or failed; if it failed, the client can use one of multiple techniques to cope with the failure, like re-trying (starting a new transaction...) or propagating the failure to its client.
+* If one of the operation fails, the client aborts the transaction by constructing and sending an ABORT request to the transaction service
+* If all the operations succeed, a client attempts to commit the transaction by constructing and sending a COMMIT request to the transaction service. The client checks whether commit request has succeeded or failed; if it failed, the client can use one of multiple techniques to cope with the failure, like re-trying (starting a new transaction...) or propagating the failure to its client.
 
 ## Creating a new transaction
 To create a new transaction:
