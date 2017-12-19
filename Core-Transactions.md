@@ -17,7 +17,7 @@ Typical usage flow of transactions:
 ## Creating a new transaction
 To create a new transaction:
 * Construct a TransactionServiceState body. If you want to control the id of the generated transaction you should set the body's documentSelfLink field (e.g. String txid = UUID.randomUUID().toString(); state.documentSelfLink = txid;), otherwise the TransactionService will generate a transaction id.
-* Send a POST with the body to ServiceUriPaths.CORE_TRANSACTIONS ("/core/transactions"). If successul, a new transaction instance has been created.
+* Send a POST with the body to ServiceUriPaths.CORE_TRANSACTIONS ("/core/transactions"). If successful, a new transaction instance has been created.
 
 ## Associating an operation with a transaction
 To associate an operation with a transaction:
