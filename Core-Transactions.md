@@ -35,3 +35,8 @@ If all operation that are part of the transaction have succeeded, you typically 
 * Construct a TransactionService.ResolutionRequest body and set its ResolutionKind field to "COMMIT": body.resolutionKind = TransactionService.ResolutionKind.COMMIT;
 * Create a PATCH operation with the body and send it to the TransactionService resolution endpoint: UriUtils.buildTransactionResolutionUri(host, txid)
 * Check whether the commit operation has succeeded. It might have failed with a conflict because other transactions have beaten it to updating some documents
+
+## Limitations
+Queries currently do not provide first-class support for transaction awareness. You can use the built-in documentTransactionId field to take transactions into account, for example:
+* To query for documents that participate in a given transaction, include documentTransactionId = tdix in your query
+* To query for documents that does not participate in any transaction, including documentTransactionId == null in your query
