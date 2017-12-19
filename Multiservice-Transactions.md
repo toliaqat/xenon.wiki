@@ -37,4 +37,4 @@ issued a commit but before it receives the commit response. This allows for refe
 complex data models
 
 For more details:
-* [Core](https://github.com/vmware/xenon/wiki/core-transactions)
+* [Core Transactions](https://github.com/vmware/xenon/wiki/core-transactions)
