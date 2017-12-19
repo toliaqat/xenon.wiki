@@ -28,12 +28,12 @@ Send the operations to their targets as usual.
 
 ## Aborting a transaction
 If one or more of the operations that are part of the transaction have failed, you typically want to abort the transaction. To do that:
-* Construct a TransactionService.ResolutionRequest body and set its ResolutionKind field to "ABORT": body.resolutionKind = TransactionService.ResolutionKind.ABORT
+* Construct a TransactionService.ResolutionRequest body and set its ResolutionKind field to ABORT: body.resolutionKind = TransactionService.ResolutionKind.ABORT
 * Create a PATCH operation with the body and send it to the TransactionService resolution endpoint: UriUtils.buildTransactionResolutionUri(host, txid)
 
 ## Commiting a transaction
-If all operation that are part of the transaction have succeeded, you typically want to commit the transaction. In order to do rgar:
-* Construct a TransactionService.ResolutionRequest body and set its ResolutionKind field to "COMMIT": body.resolutionKind = TransactionService.ResolutionKind.COMMIT;
+If all operations that are part of the transaction have succeeded, you typically want to commit the transaction. In order to do that:
+* Construct a TransactionService.ResolutionRequest body and set its ResolutionKind field to COMMIT: body.resolutionKind = TransactionService.ResolutionKind.COMMIT;
 * Create a PATCH operation with the body and send it to the TransactionService resolution endpoint: UriUtils.buildTransactionResolutionUri(host, txid)
 * Check whether the commit operation has succeeded. It might have failed with a conflict because other transactions have beaten it to updating some documents
 
