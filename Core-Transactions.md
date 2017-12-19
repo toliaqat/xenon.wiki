@@ -21,3 +21,13 @@ To create a new transaction:
 ## Associating an operation with a transactions
 To associate an operation with a transaction:
 * Set the operation's transactionId property to the id of the created transaction: op.setTransactionId(txid);
+
+## Sending the operations to their target
+Send the operations as usual.
+
+## Aborting a transaction
+If one or more of the operations that are part of the transaction has failed, you typically want to abort the transaction. To do that:
+* Construct a TransactionService.ResolutionRequest body and set its ResolutionKind field to "ABORT": body.resolutionKind = TransactionService.ResolutionKind.ABORT
+* Create a PATCH operation with the body and send it to the TransactionService resolution endpoint: UriUtils.buildTransactionResolutionUri(host, txid)
+
+## Commiting a transaction
