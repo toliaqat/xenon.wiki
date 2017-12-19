@@ -1,7 +1,7 @@
 # Overview
 Xenon has built-in support for transactions. A transaction enables a client to perform multiple operations on multiple documents (of the same kind or of different kinds) in a single logical unit, which is isolated from other logical units, and succeeds or fails atomically.
 
-Implementation of core transactions is optimistic. One implication is that a client needs to check the result of a COMMIT request - the request might fail due to confloicts with other transactions.
+Implementation of core transactions is optimistic. One implication is that a client needs to check the result of a COMMIT request - the request might fail due to conflicts with other transactions.
 
 # Usage
 Note: in addition to the description in this page, one can look at the TestTransactionService class to learn how a client can use transactions. However, please take into account this is test code.
