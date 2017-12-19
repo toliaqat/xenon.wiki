@@ -36,6 +36,5 @@ to run a validation stage, that has visibility into the transaction operations, 
 issued a commit but before it receives the commit response. This allows for referential integrity on
 complex data models
 
-We have two transaction protocols:
-* [Optimistic](https://docs.google.com/document/d/1A4PE97CosbTcEFb4xyKs-bsI8EkyYzvdgzN5Ft8ahxY/edit#heading=h.7vr5rrx28pab)
-* [Simple](https://github.com/vmware/xenon/wiki/simple-transactions)
+For more details:
+* [Core](https://github.com/vmware/xenon/wiki/core-transactions)
