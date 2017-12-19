@@ -39,8 +39,8 @@ If all operations that are part of the transaction have succeeded, you typically
 
 ## Limitations
 Queries currently do not provide first-class support for transaction awareness. You can use the built-in documentTransactionId field to take transactions into account, for example:
-* To query for documents that participate in a given transaction, include documentTransactionId = tdix in your query
-* To query for documents that does not participate in any transaction, including documentTransactionId == null in your query
+* To query for documents that participate in a given transaction, include documentTransactionId == txid in your query
+* To query for documents that do not participate in any transaction, include documentTransactionId == null in your query
 
 # Implementation notes
 Transactions are implemented by TransactionService, which acts as  coordinator for transactions. At a high-level:
