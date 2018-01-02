@@ -31,7 +31,7 @@ If one or more of the operations that are part of the transaction have failed, y
 * Construct a TransactionService.ResolutionRequest body and set its ResolutionKind field to ABORT: body.resolutionKind = TransactionService.ResolutionKind.ABORT
 * Create a PATCH operation with the body and send it to the TransactionService resolution endpoint: UriUtils.buildTransactionResolutionUri(host, txid)
 
-## Commiting a transaction
+## Committing a transaction
 If all operations that are part of the transaction have succeeded, you typically want to commit the transaction. In order to do that:
 * Construct a TransactionService.ResolutionRequest body and set its ResolutionKind field to COMMIT: body.resolutionKind = TransactionService.ResolutionKind.COMMIT;
 * Create a PATCH operation with the body and send it to the TransactionService resolution endpoint: UriUtils.buildTransactionResolutionUri(host, txid)

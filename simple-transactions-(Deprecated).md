@@ -1,5 +1,5 @@
 # Deprecated
-Simple transactions have been deprecated. Users that are interested in Xenon transactions should take a look at core transactions.
+Simple transactions have been deprecated. Users that are interested in Xenon transactions should take a look at [[Core-Transactions]].
 
 # Overview
 The Simple Transaction Service is a simple, lightweight transaction coordinator for Xenon services/documents that supports the ACID properties. It is one of the two transaction protocols supported in Xenon and is 100% external to the DCP core runtime as it is implemented as an OperationProcessingChain filter (see "Implementation" below).
