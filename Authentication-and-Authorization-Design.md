@@ -12,6 +12,9 @@ Note that we do not have any authorization checks on stateless services at this 
 
 Also, FactoryService instances are stateless services which can be invoked by any user. POSTs to factories result in a stateful service instance being created and that operation will complete successfully only if the user who invoked the factory service has the right privileges on the resulting stateful service. Any user can query a factory service, but the the response will only include services they are authorized to access.
 
+*NOTE:* System is NOT secure if authentication/authorization is disabled.  
+It is highly recommended to turn on authentication/authorization in production system.
+
 # 2 Authentication and Authorization Concepts
 
 ## 2.1 Entity modeling
